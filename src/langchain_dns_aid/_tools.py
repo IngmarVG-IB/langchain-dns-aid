@@ -126,7 +126,9 @@ def create_discover_tool(
         require_dnssec: bool = False,
     ) -> str:
         return _run_async(
-            _discover_async(domain=domain, protocol=protocol, name=name, require_dnssec=require_dnssec)
+            _discover_async(
+                domain=domain, protocol=protocol, name=name, require_dnssec=require_dnssec
+            )
         )
 
     return StructuredTool.from_function(

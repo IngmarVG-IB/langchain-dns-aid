@@ -23,14 +23,11 @@ Usage:
 
 from __future__ import annotations
 
-import json
 import logging
 from typing import TYPE_CHECKING, Any
 
-from langchain_core.runnables import run_in_executor
-from typing_extensions import override
-
 from langchain.agents.middleware.types import AgentMiddleware, ContextT, ResponseT
+from typing_extensions import override
 
 from langchain_dns_aid._state import DnsAidState
 from langchain_dns_aid._tools import (
@@ -146,7 +143,7 @@ class DnsAidMiddleware(AgentMiddleware[DnsAidState[ResponseT], ContextT, Respons
         from langchain_dns_aid._tools import _run_async
 
         try:
-            result = _run_async(
+            _run_async(
                 dns_aid.publish(
                     name=self._agent_name,
                     domain=self._domain,

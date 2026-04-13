@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any
-
-from typing_extensions import NotRequired
-
 from langchain.agents.middleware.types import AgentState, ResponseT
+from typing_extensions import NotRequired
 
 
 class DnsAidState(AgentState[ResponseT]):

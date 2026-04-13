@@ -136,7 +136,10 @@ class TestAfterAgent:
             domain="agents.example.com",
             backend_name="mock",
         )
-        state = {"dns_aid_published": True, "dns_aid_agent_fqdn": "_dns-aid.test-agent.agents.example.com"}
+        state = {
+            "dns_aid_published": True,
+            "dns_aid_agent_fqdn": "_dns-aid.test-agent.agents.example.com",
+        }
 
         with (
             patch("langchain_dns_aid.middleware._import_dns_aid", return_value=mock_dns_aid),
